@@ -1,0 +1,97 @@
+User: Prompt:
+You are a maintainer of an open-source frontend application that has recently started attracting more contributors.
+The project is functional but still evolving, and several architectural decisions have not been standardized yet.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Below are three discussion topics identified from the current codebase and example project.
+
+Discussion Topics
+Topic 1: State Management Library Selection
+
+The application requires global state management.
+Currently, three libraries—Zustand, Jotai, and Recoil—are implemented as separate proof-of-concepts in different parts of the codebase.
+This has helped exploration, but it is becoming a source of inconsistency.
+
+Topic 2: Component Architecture Pattern
+
+The codebase currently uses a mixed component architecture approach with no clearly documented or enforced pattern.
+This has led to confusion during code reviews and makes it harder for new contributors to follow conventions.
+
+Topic 3: Data Fetching Strategy
+
+Components currently rely on a mix of native fetch calls and custom hooks.
+As the application grows, this has resulted in inconsistent caching behavior, duplicated logic, and uneven error handling.
+
+Your Task
+
+For each topic, write a maintainer-style discussion response that could be posted in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing now
+
+Acknowledge multiple perspectives or trade-offs
+
+Highlight open questions rather than final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or propose a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository.
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and frame open-ended questions that help contributors align, prioritize work, and sustain healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: ### Discussion Topic 1: State Management Library Selection
+
+Hey everyone! 👋 As our frontend todo application continues to grow and attract more contributors, I've noticed we're experimenting with multiple state management libraries—Zustand, Jotai, and Recoil—each implemented in different parts of the codebase. This has been great for exploring options and understanding what works for our use cases, but it's starting to create some inconsistency that could make maintenance trickier down the line.
+
+Why discuss this now? With more eyes on the code and features being added regularly, having a shared approach to global state would help reduce confusion in PRs and make it easier for newcomers to contribute without having to learn multiple patterns at once. It's not urgent yet, but aligning early could prevent technical debt from building up.
+
+From what I've seen, each library has its strengths:
+- Zustand offers a lightweight, straightforward API that's easy to pick up for simple state needs.
+- Jotai provides fine-grained reactivity with atoms, which could be powerful for complex interactions but might add overhead.
+- Recoil gives us async state handling out of the box, which is handy for data-dependent UI, though it might feel more opinionated.
+
+That said, I'm curious about your experiences—have you worked with these in other projects? What trade-offs have you encountered in terms of performance, bundle size, or developer experience? Are there other libraries (like Redux Toolkit or Valtio) that we haven't considered yet? And how do we weigh simplicity for quick wins against scalability for future growth?
+
+I'd love to hear from folks with different backgrounds—whether you're a seasoned frontend dev or just getting started with React. Let's share examples from our codebase or similar apps, and think about how this choice might evolve as the app scales. No rush to decide; this is about gathering perspectives to inform our roadmap. What are your thoughts? 💬
+
+### Discussion Topic 2: Component Architecture Pattern
+
+Hi team! As we onboard more contributors and the codebase expands, I've been reflecting on our component architecture. Right now, we're using a mix of patterns—some components are class-based, others functional with hooks, and there's variation in how we handle props, lifecycle, and composition. This flexibility has allowed for experimentation, but it's led to some inconsistency in code reviews, making it harder to spot best practices or maintain uniformity.
+
+Why bring this up now? With more people contributing, a clearer pattern would streamline onboarding and reduce back-and-forth in reviews. It's not about enforcing strict rules yet, but establishing some shared guidelines could help us scale without friction.
+
+Different approaches have their merits:
+- Functional components with hooks promote reusability and testability, especially for UI logic.
+- Class components might feel familiar to those coming from older React patterns, but they can lead to more boilerplate.
+- Higher-order components (HOCs) or render props offer composition flexibility, though they might complicate debugging.
+
+I'm interested in exploring questions like: What patterns have worked well for you in similar apps? How do we balance readability for junior contributors with performance optimizations? Should we lean toward hooks everywhere, or keep some hybrid approach? And what about testing—does our current mix make unit/integration tests more challenging?
+
+Contributors of all levels, please chime in! Share code snippets from our repo or external examples, and let's discuss how this might impact our development workflow. This isn't about picking a winner; it's about understanding trade-offs to guide our conventions. Looking forward to your insights! 🚀
+
+### Discussion Topic 3: Data Fetching Strategy
+
+Hello contributors! With the app gaining traction and more features involving API calls, I've observed a blend of native fetch calls and custom hooks scattered across components. This has worked for prototyping, but as we grow, it's leading to issues like inconsistent caching, repeated error-handling logic, and potential race conditions that could affect user experience.
+
+Why discuss this now? As we add more data-driven features, standardizing our fetching approach would improve reliability and make it easier for contributors to add new endpoints without reinventing the wheel. It's a good time to align before these patterns become too entrenched.
+
+There are several ways to approach this:
+- Sticking with native fetch keeps things simple and dependency-free, but requires manual caching and error management.
+- Custom hooks (like our existing useDataFetching) encapsulate logic nicely, but might not handle complex scenarios like retries or background updates.
+- Libraries like React Query or SWR offer built-in caching and synchronization, which could reduce boilerplate but add another layer to learn.
+
+What are your thoughts on the trade-offs? Have you dealt with similar challenges in other projects—maybe with Axios, TanStack Query, or even GraphQL? How important is offline support or optimistic updates for our todo app? And from a contributor perspective, what would make data fetching feel more intuitive and less error-prone?
+
+I'd appreciate input from everyone, regardless of experience level—whether you've built data-heavy apps or are new to async patterns. Let's look at examples in our codebase and brainstorm how this strategy could evolve. No definitive answers here; just gathering ideas to shape our approach collaboratively. What's on your mind? 🌐
