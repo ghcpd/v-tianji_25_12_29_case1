@@ -1,0 +1,146 @@
+User: Prompt:
+You are a maintainer of an open-source frontend application that has recently started attracting more contributors.
+The project is functional but still evolving, and several architectural decisions have not been standardized yet.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Below are three discussion topics identified from the current codebase and example project.
+
+Discussion Topics
+Topic 1: State Management Library Selection
+
+The application requires global state management.
+Currently, three libraries—Zustand, Jotai, and Recoil—are implemented as separate proof-of-concepts in different parts of the codebase.
+This has helped exploration, but it is becoming a source of inconsistency.
+
+Topic 2: Component Architecture Pattern
+
+The codebase currently uses a mixed component architecture approach with no clearly documented or enforced pattern.
+This has led to confusion during code reviews and makes it harder for new contributors to follow conventions.
+
+Topic 3: Data Fetching Strategy
+
+Components currently rely on a mix of native fetch calls and custom hooks.
+As the application grows, this has resulted in inconsistent caching behavior, duplicated logic, and uneven error handling.
+
+Your Task
+
+For each topic, write a maintainer-style discussion response that could be posted in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing now
+
+Acknowledge multiple perspectives or trade-offs
+
+Highlight open questions rather than final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or propose a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository.
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and frame open-ended questions that help contributors align, prioritize work, and sustain healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: # Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Purpose: surface the handful of architectural gaps we’re seeing as contributor activity increases, frame focused community discussions, and collect lightweight evidence before any large migrations. Please read the short prompts below and add your experience, concerns, and (if possible) a small spike or migration-cost estimate. ✅
+
+---
+
+## Topic 1 — State management library selection (why now + context) 🔁
+Why discuss now  
+- We currently carry three proof‑of‑concept stores: zustandStore.ts, jotaiStore.ts, and recoilStore.ts. That exploratory work was useful, but it’s creating inconsistent patterns in feature code and reviews.
+
+Multiple perspectives / trade-offs
+- Lightweight libraries (smaller bundle, simpler mental model) vs feature-rich solutions (built-in devtools, selectors, concurrency semantics).
+- Keeping multiple approaches aids experimentation and lowers barrier for contributors who prefer one library — at the cost of onboarding friction and technical debt.
+- Migration cost, performance characteristics, and ecosystem (middleware, devtools, TypeScript ergonomics) matter differently for new vs long-lived apps.
+
+Open questions (please answer with examples where possible)
+- What invariants do we need from global state (selector memoization, async primitives, undo/transaction, SSR readiness)?
+- Which pain points are we solving today (code duplication, test difficulty, performance)?
+- What is an acceptable migration cost and who will own it?
+- Can we define a minimal, library‑agnostic interface/adapter to reduce future lock‑in?
+
+Requests to contributors
+- New contributors: share any friction you hit when learning or contributing to files under store.
+- Experienced maintainers: share benchmarks, migration effort estimate, or a short pros/cons matrix based on concrete app scenarios.
+
+Suggested non‑prescriptive evaluation criteria
+- Developer ergonomics, bundle impact, runtime performance for our common flows, testing story, and migration effort (small spike: 1–2 components migrated + measurement).
+
+---
+
+## Topic 2 — Component architecture pattern (why now + context) 🧩
+Why discuss now  
+- Components in components use mixed patterns (composition vs heavy container components vs ad‑hoc hooks). This leads to inconsistent APIs and confusing code reviews for newcomers.
+
+Multiple perspectives / trade-offs
+- Strict patterns (e.g., presentational/container separation, hooks-only, compound components) improve consistency but can feel heavy for small features.
+- Flexible patterns speed experimentation but increase review overhead and onboarding time.
+
+Open questions
+- What patterns should be documented as “preferred” vs “allowed” for quick experiments?
+- Where do we enforce patterns (linting, codeowners, PR checklist) and where do we allow exceptions?
+- What examples should live in the repo as canonical references (e.g., `Dashboard.tsx`, `DataFetchingExample.tsx`)?
+- How granular should component boundaries be (atomic vs feature-level)?
+
+Requests to contributors
+- Share a short list (3 items) of patterns you find helpful or harmful with a one-line rationale and an example PR or code snippet.
+- Suggest a small set of linters/recipes that would catch the most common review comments.
+
+Suggested outputs (not decisions)
+- A short “component conventions” doc + 2–3 canonical example components that new PRs can copy from.
+
+---
+
+## Topic 3 — Data fetching strategy (why now + context) 📡
+Why discuss now  
+- Fetching is mixed between ad‑hoc `fetch` calls and the custom hook useDataFetching.ts, producing duplicated caching/error handling and flakey UX across components (see `DataFetchingExample.tsx`).
+
+Multiple perspectives / trade-offs
+- Centralized data layer (caching + retries) improves UX consistency and reduces duplication but adds dependency/complexity.
+- Per-component fetches keep boundaries explicit and minimal but risk inconsistent error/loading states and repeated logic.
+
+Open questions
+- What cross‑cutting guarantees do we want? (stale-while-revalidate, deduping, optimistic updates, centralized error handling)
+- How important is cache persistence across routes or sessions for this app?
+- Should we standardize on a small policy (e.g., use a shared hook + optional local fetch) rather than a full framework?
+- What telemetry or tests do we want to add to measure regressions in UX (latency/error scenarios)?
+
+Requests to contributors
+- If you’ve implemented caching/data libs before: provide a one-paragraph summary of the trade-offs observed in small apps vs complex apps.
+- If you prefer minimal approaches: show a compact pattern (<=20 lines) that handles deduping + error UI consistently.
+
+Suggested lightweight evaluations
+- Spike: migrate 1 route to a chosen pattern, measure bundle + UX parity, and summarize migration steps + blockers.
+
+---
+
+## How to participate — practical next steps ✍️
+1. Read the topics above and comment on the one you care about most (reply with: role, experience level, short position, and a concrete example or PR link).  
+2. If you can, volunteer for a 1–2 day spike (label: `good-first-spike`) and list the exact deliverable (example: “migrate `Dashboard` to a shared fetch hook + measure bundle”).
+3. Proposed timeline (suggestion — feedback welcome): 1 week of discussion → select 2 small spikes → 2 weeks for spikes → reconvene with data.
+
+Comment template (copy/paste)
+- Role: (maintainer / contributor / newcomer)  
+- Experience: (brief)  
+- Position: (pro/con/neutral — 1 line)  
+- Example or PR: (link or code snippet)  
+- Volunteer to: (spike/review/docs — estimate in hours)
+
+> Note: no final decisions will be made in this thread — the goal is alignment + evidence before any large change. Please be concrete and cite examples from src where possible. 🙏
+
+---
+
+Thanks in advance — tag maintainers or add the `discussion` label when you open follow-up threads. 💡✅
