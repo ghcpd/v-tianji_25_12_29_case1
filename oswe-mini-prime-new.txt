@@ -1,0 +1,156 @@
+User: Prompt:
+You are a maintainer of an open-source frontend application that has recently started attracting more contributors.
+The project is functional but still evolving, and several architectural decisions have not been standardized yet.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Below are three discussion topics identified from the current codebase and example project.
+
+Discussion Topics
+Topic 1: State Management Library Selection
+
+The application requires global state management.
+Currently, three libraries—Zustand, Jotai, and Recoil—are implemented as separate proof-of-concepts in different parts of the codebase.
+This has helped exploration, but it is becoming a source of inconsistency.
+
+Topic 2: Component Architecture Pattern
+
+The codebase currently uses a mixed component architecture approach with no clearly documented or enforced pattern.
+This has led to confusion during code reviews and makes it harder for new contributors to follow conventions.
+
+Topic 3: Data Fetching Strategy
+
+Components currently rely on a mix of native fetch calls and custom hooks.
+As the application grows, this has resulted in inconsistent caching behavior, duplicated logic, and uneven error handling.
+
+Your Task
+
+For each topic, write a maintainer-style discussion response that could be posted in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing now
+
+Acknowledge multiple perspectives or trade-offs
+
+Highlight open questions rather than final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or propose a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository.
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and frame open-ended questions that help contributors align, prioritize work, and sustain healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: Let me draft three concise, maintainer-style Discussion posts that frame each topic, surface trade-offs, and list open questions for community input—I'll post the drafts below for your review.# Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation ✅
+
+Below are three maintainer-style discussion drafts you can post to GitHub Discussions. Each one explains why the topic matters now, acknowledges trade-offs, lists open questions (not decisions), and invites contributors at all experience levels to participate.
+
+---
+
+## Topic 1 — State Management Library Selection 🧠
+
+**Why discuss now**
+- We currently have three proof-of-concept implementations in the repo (zustandStore.ts, jotaiStore.ts, recoilStore.ts), and that exploratory phase was useful. As contributor activity grows, the divergence is creating inconsistency and extra cognitive load in reviews and docs.
+
+**Perspectives & trade-offs**
+- Keep multiple PoCs: helps experimentation, low risk for small features, but increases maintenance and confusion for newcomers.
+- Standardize on one approach: simplifies onboarding, tooling, and examples, but requires migration work and may exclude contributors who prefer alternatives.
+- Keep a small, well-documented compatibility layer or adapter pattern: adds complexity but could allow gradual migration.
+
+**Open questions to discuss**
+1. What are our primary criteria? (DX for contributors, bundle size, SSR, devtools, testing, runtime performance, learning curve)
+2. Do we want a single canonical store for the app, or accept coexistence with clear boundaries?
+3. If choosing one path, what constitutes an acceptable migration plan and minimal set of supported APIs?
+4. How should we capture and document patterns (examples, templates, tests) to make the chosen approach easy to adopt?
+5. Are there components or areas where multiple approaches can reasonably coexist (e.g., isolated feature micro-state)?
+
+**How contributors can help**
+- Share short notes about real-world experience (2–3 sentences): what you liked, pain points, or migration experiences.
+- Offer to write a short comparison doc or a small migration PR that demonstrates the costs/benefits.
+- Vote with 👍/👎 and add brief comments on which evaluation criteria matter most to you.
+
+**Encouragement**
+- All perspectives are valuable—experienced maintainers can bring migration plans; newer contributors can say what helped them learn fastest.
+
+---
+
+## Topic 2 — Component Architecture Pattern 🧩
+
+**Why discuss now**
+- The repo uses mixed component patterns and file conventions, and that inconsistency has caused friction during reviews and onboarding. Now is a good time to align on conventions that balance clarity and flexibility.
+
+**Perspectives & trade-offs**
+- Formal conventions (folder structure, naming, default exports vs named, presentational/container split): increase consistency and reviews, but might feel prescriptive.
+- Lightweight guidance + examples: lower barrier but can lead back to divergence over time.
+- Enforce via tooling (linters, codegen, templates) vs document-and-trust: enforcement reduces divergence but adds setup burden.
+
+**Open questions to discuss**
+1. Which conventions would yield the most value for reviewers and newcomers (naming, file-per-component vs groups, index files)?
+2. Do we want a preferred pattern for component responsibilities (UI vs stateful/container), or prefer composition-based guidance?
+3. How strict should we be in PR review vs. automated checks (eslint rules, file templates)?
+4. Should we add component templates (via a generator or `CODEGEN.md`) and small examples in components?
+5. How do we document and evolve the pattern without making future changes costly?
+
+**How contributors can help**
+- Provide short examples of patterns you've used and why they worked (or failed).
+- Propose a small, concrete starter guideline (1–2 pages or a checklist).
+- Offer to add a small template and an ESLint/TS rule demo PR as a proof-of-concept.
+
+**Encouragement**
+- Whether you’re new or experienced, share a short example or a review comment: it helps shape practical, realistic conventions.
+
+---
+
+## Topic 3 — Data Fetching Strategy ⚡️
+
+**Why discuss now**
+- The codebase mixes native `fetch` calls and custom hooks, leading to duplicated logic (caching, retries, error states) and inconsistent UX around loading and error flows. As data needs grow, a shared strategy will help maintainability and experience.
+
+**Perspectives & trade-offs**
+- Centralized solution (React Query / SWR / similar): consistent caching, retry, devtools; adds a dependency and a learning curve.
+- Custom hooks + lightweight utilities: minimal dependencies and precise control; risks duplicate logic and inconsistent behaviors.
+- Hybrid: recommended library for common patterns + custom hooks for edge cases—can combine benefits but needs clear guidelines.
+
+**Open questions to discuss**
+1. What are our non-negotiables (stale-while-revalidate, SSR support, offline, cache invalidation, retries, error granularity)?
+2. Should we adopt an off-the-shelf data library for consistency, or keep a lightweight internal abstraction?
+3. What should error handling and global error UI look like (toast vs error boundary vs inline)?
+4. How do we test data layer logic (mock servers, MSW, unit tests for hooks)?
+5. What migration strategy is realistic for moving existing fetches to a shared pattern?
+
+**How contributors can help**
+- Share short notes about a library or pattern you’ve used (what worked and what didn’t).
+- Offer to prototype a single feature with a chosen approach as an example and discuss the results.
+- Create a small RFC or comparison doc that evaluates trade-offs for our app’s needs.
+
+**Encouragement**
+- Both practical experiments and simple notes from prior experience are valuable. New contributors can help by prototyping or documenting their findings.
+
+---
+
+### Next steps & participation guidance 🗳️
+- Please add reactions, short comments (1–2 sentences), or longer experiences (examples & PRs) in the discussion threads.
+- If a subset of contributors wants to draft an RFC or short comparison doc, please volunteer here and we’ll pin maintainers to review it.
+- No final decisions will be made in the thread—this is about surfacing trade-offs and gathering experiences to inform a follow-up RFC or design proposal.
+
+---
+
+If you'd like, I can:
+- Post these drafts as separate Discussion threads (one per topic), or
+- Combine them into a single Discussion with subheadings.
+
+Which posting style do you prefer? 👇
+
+--- 
+
+If you'd like edits—tone, wording, or extra questions—tell me which thread to adjust and I’ll update the draft.
