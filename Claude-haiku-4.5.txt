@@ -1,0 +1,99 @@
+User: Prompt:
+You are a maintainer of an open-source frontend application that has recently started attracting more contributors.
+The project is functional but still evolving, and several architectural decisions have not been standardized yet.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Below are three discussion topics identified from the current codebase and example project.
+
+Discussion Topics
+Topic 1: State Management Library Selection
+
+The application requires global state management.
+Currently, three libraries—Zustand, Jotai, and Recoil—are implemented as separate proof-of-concepts in different parts of the codebase.
+This has helped exploration, but it is becoming a source of inconsistency.
+
+Topic 2: Component Architecture Pattern
+
+The codebase currently uses a mixed component architecture approach with no clearly documented or enforced pattern.
+This has led to confusion during code reviews and makes it harder for new contributors to follow conventions.
+
+Topic 3: Data Fetching Strategy
+
+Components currently rely on a mix of native fetch calls and custom hooks.
+As the application grows, this has resulted in inconsistent caching behavior, duplicated logic, and uneven error handling.
+
+Your Task
+
+For each topic, write a maintainer-style discussion response that could be posted in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing now
+
+Acknowledge multiple perspectives or trade-offs
+
+Highlight open questions rather than final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or propose a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository.
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and frame open-ended questions that help contributors align, prioritize work, and sustain healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: I'll examine the codebase to understand the current patterns and then write informed, maintainer-style discussion responses for each topic. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case1/src/store/zustandStore.ts#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case1/src/store/jotaiStore.ts#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case1/src/store/recoilStore.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case1/src/hooks/useDataFetching.ts#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case1/src/components/Dashboard.tsx)
+
+Perfect. Now I have enough context to write informed, maintainer-style discussion responses. Let me create a document with three discussion topics formatted for GitHub Discussions. 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case1/DISCUSSION_TOPICS.md)
+
+Done. I've created **three maintainer-style discussion responses** addressing your three key topics. Here's what I focused on:
+
+### **Topic 1: State Management Library Selection**
+- Acknowledges the real exploration benefit of having three POCs
+- Identifies concrete pain points (inconsistency, bundle size, contributor confusion)
+- Frames open questions around learning curve, scale, async patterns, and migration effort
+- Invites production experience and preference reasoning from contributors
+
+### **Topic 2: Component Architecture Pattern**
+- Recognizes the mixed patterns currently in your codebase
+- Explains why pattern consistency matters (code review, testing, refactoring, documentation)
+- Poses architectural questions (container/presentational, state ownership, props drilling)
+- Seeks input from testing and real-world perspectives
+
+### **Topic 3: Data Fetching Strategy**
+- Identifies the current split between direct `fetch()` calls and the custom `useDataFetching` hook
+- Highlights specific issues: no caching, duplicate requests, inconsistent error handling
+- Explores the library-vs-custom build decision
+- Asks about caching strategy, request deduplication, and offline support
+
+Each response:
+✓ Explains *why* the discussion matters now  
+✓ Acknowledges trade-offs and multiple valid perspectives  
+✓ Highlights open questions rather than prescribing answers  
+✓ Encourages input from contributors at all levels  
+✓ Maintains a collaborative, non-prescriptive tone  
+
+The responses are grounded in your actual codebase patterns and ready to post in GitHub Discussions.
+
+Made changes.
