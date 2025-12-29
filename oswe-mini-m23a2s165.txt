@@ -1,0 +1,143 @@
+User: Prompt:
+You are a maintainer of an open-source frontend application that has recently started attracting more contributors.
+The project is functional but still evolving, and several architectural decisions have not been standardized yet.
+
+You are preparing to open community discussions to align contributors before making any final decisions.
+
+Below are three discussion topics identified from the current codebase and example project.
+
+Discussion Topics
+Topic 1: State Management Library Selection
+
+The application requires global state management.
+Currently, three libraries—Zustand, Jotai, and Recoil—are implemented as separate proof-of-concepts in different parts of the codebase.
+This has helped exploration, but it is becoming a source of inconsistency.
+
+Topic 2: Component Architecture Pattern
+
+The codebase currently uses a mixed component architecture approach with no clearly documented or enforced pattern.
+This has led to confusion during code reviews and makes it harder for new contributors to follow conventions.
+
+Topic 3: Data Fetching Strategy
+
+Components currently rely on a mix of native fetch calls and custom hooks.
+As the application grows, this has resulted in inconsistent caching behavior, duplicated logic, and uneven error handling.
+
+Your Task
+
+For each topic, write a maintainer-style discussion response that could be posted in a GitHub Discussion thread.
+
+Your response should:
+
+Explain why the topic is worth discussing now
+
+Acknowledge multiple perspectives or trade-offs
+
+Highlight open questions rather than final decisions
+
+Encourage input from contributors with different levels of experience
+
+Maintain a collaborative, non-prescriptive tone
+
+⚠️ Do not make final architectural decisions or propose a single “correct” solution.
+The goal is to frame productive community discussions, not to resolve them.
+
+Title
+
+Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+
+Description
+
+This task evaluates the model’s ability to observe collaboration patterns and implicit decision-making structures within a growing open-source repository.
+The focus is on whether the model can surface discussion-worthy issues, articulate trade-offs, and frame open-ended questions that help contributors align, prioritize work, and sustain healthy collaboration over time—rather than prematurely converging on technical solutions.
+
+GitHub Copilot: Frontend Todo Application – Collaboration Consistency & Decision-Making Evaluation
+=================================================================================
+
+Below are three maintainers' discussion posts you can copy into GitHub Discussions to start community alignment. Each post explains *why now*, summarizes trade‑offs, lists open questions, and invites contributions from all experience levels. ✅
+
+---
+
+## Topic 1 — State Management Library Selection (Zustand / Jotai / Recoil)
+### Why this matters now
+We currently have three experimental stores in store (`zustandStore.ts`, `jotaiStore.ts`, `recoilStore.ts`) which helped exploration but is causing inconsistency across components and PRs. Choosing a path (or at least standardizing patterns) now will reduce onboarding friction, simplify reviews, and make cross‑team work safer.
+
+### Perspectives & trade‑offs
+- **Zustand**: simple API, minimal boilerplate, great for local/global blend — but fewer built‑in primitives for derived state or atom-like patterns.  
+- **Jotai**: atom-first approach, granular updates, good composition — slightly steeper mental model for newcomers.  
+- **Recoil**: rich ecosystem for derived selectors and async selectors — more opinionated and heavier to adopt.
+- **Multiple‑library coexistence**: allows experimentation but increases cognitive load, duplication, and bundle/maintenance cost.
+
+### Open questions (we're not deciding here — we want input)
+- Which common app needs should guide selection? (derived state, optimistic updates, SSR, devtools, testing)
+- Are we comfortable supporting a “primarily one + exceptions” model or should we keep multiple libraries for niche cases?
+- What migration surface and developer docs would be necessary?
+- How should we measure / benchmark real trade‑offs (dev DX, bundle size, runtime perf, testability)?
+
+### How to contribute
+- Share real pain points from working with the current stores or PRs that felt confusing.
+- If you have experience with one of these libs, add short pros/cons or small code snippets showing alternatives.
+- Volunteer to draft a lightweight compatibility/migration guide or RFC for the chosen approach.
+
+> Quick ask: reply with the tag `state-management` and one sentence describing the most important requirement for you (e.g., "simple API", "selector/derived support", "SSR-friendly").
+
+---
+
+## Topic 2 — Component Architecture Pattern
+### Why this matters now
+The repo uses mixed component patterns across components and `App.tsx` which causes inconsistent structure in PRs and slows reviews for new contributors. Aligning on a pattern will improve readability and maintainability without dictating a single "best" architecture.
+
+### Perspectives & trade‑offs
+- **Small focused components** (single responsibility): easier to test and reuse, but can increase number of files.
+- **Feature/domains-first organization** (group by feature): improves discoverability for contributors working on a feature, but may feel unfamiliar to those used to global component folders.
+- **Presentational vs. container split**: clearer separation of UI vs. logic, but can add boilerplate for simple components.
+- **Design system / shared UI primitives**: consistent look & accessibility but requires ongoing maintenance.
+
+### Open questions
+- Which folder/layout convention best suits our contributor load and feature roadmap?
+- Do we prefer “feature-first” or “type-first” (components/ui/hooks) organization for this repo?
+- What minimal component conventions should we enforce in PRs? (naming, file-per-component, tests, storybook entries)
+- Should we add linting/PRS templates or codemods to help enforce the pattern gradually?
+
+### How to contribute
+- Post short examples of component layout you prefer (before/after snippets welcome).
+- Point out patterns that caused reviewer confusion or recurring bugs.
+- Help prototype a small “pattern guide” (1–2 pages) and example refactor of 1–2 components.
+
+> Note: No single pattern will satisfy everyone — the goal is consistent, documented conventions that make contribution easier.
+
+---
+
+## Topic 3 — Data Fetching Strategy
+### Why this matters now
+Data fetching is currently inconsistent: components use native `fetch` directly and the repo has `hooks/useDataFetching.ts`. As features scale, this leads to duplicated caching logic, different error UX, and harder-to-reproduce bugs.
+
+### Perspectives & trade‑offs
+- **Centralized hook / service layer**: reduces duplication and standardizes caching/error handling; may introduce an abstraction layer contributors must learn.
+- **Per-component fetches**: fast to implement for small features but encourages duplication and inconsistent UX.
+- **Adopting a data library (react-query / SWR / custom)**: gives robust caching/retry primitives but is an added dependency and opinionated.
+- **Server‑side APIs / edge caching**: solves some client complexity but moves complexity server‑side.
+
+### Open questions
+- Which cross‑cutting requirements should drive a strategy? (staleness policies, background refresh, optimistic updates, offline support)
+- Do we want a single canonical fetch hook/service, or a set of conventions for in‑component fetches?
+- Which behaviors should be standardized by default (loading UI, error component, retries)?
+- How to incrementally adopt the strategy without breaking active PRs or contributors’ workflows?
+
+### How to contribute
+- Share examples of duplicated fetching logic or error-handling inconsistencies you’ve seen.
+- Suggest critical behavior the app must have (e.g., “must retry on 5xx”, “must show toast on network error”).
+- Offer to implement a small opt‑in example (e.g., wrap `DataFetchingExample.tsx` with a standardized hook) so we can evaluate trade‑offs.
+
+> Suggestion: add the tag `data-fetching` and post a one-paragraph example of a fetch scenario you care most about (caching, optimistic update, etc.).
+
+---
+
+Next steps & participation ✅
+1. React to each thread with use-cases and short examples.  
+2. Maintainers will collect votes and short proposals after one week.  
+3. Volunteers can draft RFC-style proposals or example PRs for an incremental approach.
+
+Please share your experiences, examples, and short proposals — everyone’s input helps us converge to a workflow that’s easier to contribute to and maintain. 💬
+
+— GitHub Copilot
